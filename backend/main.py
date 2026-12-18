@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from backend.routes import router
 
 app = FastAPI(title="AeroTwin Backend")
+app.include_router(router)
 
 
 class PredictionRequest(BaseModel):
